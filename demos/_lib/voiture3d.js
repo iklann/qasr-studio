@@ -35,7 +35,7 @@ function voiture(fichier, o = {}) {
         const Bc = new THREE.Box3().setFromObject(m), Sc = Bc.getSize(new THREE.Vector3()), cc = Bc.getCenter(new THREE.Vector3());
         const ax = Sc.x >= Sc.z ? 'x' : 'z', la = ax === 'x' ? 'z' : 'x';
         const L1 = Sc[ax], Wd = Sc[la];
-        const pos = []; [[.5 - .295, 1], [.5 - .295, -1], [-(.5 - .205), 1], [-(.5 - .205), -1]].forEach(([f, sd]) => pos.push([f * L1, sd * .405 * Wd]));
+        const pos = []; [[.335, 1], [.335, -1], [-(.5 - .205), 1], [-(.5 - .205), -1]].forEach(([f, sd]) => pos.push([f * L1, sd * .405 * Wd]));
         const cl = [W, W.clone(true), W.clone(true), W.clone(true)]; cl.forEach(q => q !== W && m.add(q));
         cl.forEach((q, i) => { const t = new THREE.Vector3(); t[ax] = cc[ax] + pos[i][0] - c[ax]; t[la] = cc[la] + pos[i][1] - c[la]; t.y = o.hRoue * (bw.max.y - bw.min.y); q.position.add(t); if (pos[i][1] < 0) q.rotation.y += Math.PI; });
         m.updateMatrixWorld(true);
