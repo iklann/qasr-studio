@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qasr Studio · Studio de création de sites web, Casablanca</title>
+<meta name="description" content="Studio de design et de développement web à Casablanca. Des sites sur mesure pour les commerces, cabinets et marques qui veulent une présence à la hauteur de leur travail.">
+<meta name="theme-color" content="#171717">
+<link rel="icon" href="assets/logo/favicon.svg">
+<meta property="og:title" content="Qasr Studio · Studio de création de sites web">
+<meta property="og:description" content="Des sites sur mesure pour les commerces, cabinets et marques de Casablanca.">
+<meta property="og:image" content="assets/hero-poster.jpg">
+<meta property="og:type" content="website">
+<style>
+@font-face{font-family:Cormorant;src:url('assets/fonts/cormorant.woff2') format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:Inter;src:url('assets/fonts/inter.woff2') format('woff2');font-weight:300 700;font-display:swap}
+:root{
+  --noir:#171717; --fond:#111110; --or:#C6A46A; --or-sourd:#8E7647; --ivoire:#F3EDE1;
+  --gris:#8E8C85; --trait:rgba(198,164,106,.20); --trait-fort:rgba(198,164,106,.42);
+  --marge:clamp(22px,6vw,110px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%}
+body{background:var(--fond);color:var(--ivoire);font:300 17px/1.8 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:Cormorant,serif;font-weight:300;line-height:1.08;letter-spacing:.005em;text-wrap:balance}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--or);outline-offset:4px}
+.saut{position:absolute;left:-9999px}
+.saut:focus{left:22px;top:22px;z-index:60;background:var(--or);color:var(--noir);padding:12px 20px}
+
+/* --- en-tête --- */
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:30px;
+  padding:20px var(--marge);background:rgba(17,17,16,0);border-bottom:1px solid transparent;
+  transition:background .45s ease,border-color .45s ease,padding .45s ease}
+header.pose{background:rgba(17,17,16,.93);backdrop-filter:blur(14px);border-bottom-color:var(--trait);padding:14px var(--marge)}
+header .marque{margin-right:auto;opacity:0;transform:translateY(-6px);transition:opacity .45s ease,transform .45s ease}
+header.pose .marque{opacity:1;transform:none}
+header .marque img{height:38px}
+nav{display:flex;gap:34px;font:400 12.5px Inter;letter-spacing:.17em;text-transform:uppercase;color:var(--gris)}
+nav a{position:relative;padding:6px 0;transition:color .3s}
+nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--or);transition:right .35s cubic-bezier(.2,1,.3,1)}
+nav a:hover{color:var(--ivoire)}
+nav a:hover::after{right:0}
+.bouton{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--or-sourd);color:var(--or);
+  padding:14px 28px;font:400 12px Inter;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;
+  transition:background-color .4s,color .4s,border-color .4s}
+.bouton:hover{background:var(--or);border-color:var(--or);color:var(--noir)}
+.bouton.plein{background:var(--or);border-color:var(--or);color:var(--noir)}
+.piege{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.opt{color:var(--gris);text-transform:none;letter-spacing:0}
+.sr{position:absolute;left:-9999px}
+#apres a{color:var(--or);border-bottom:1px solid var(--trait-fort)}
+#apres.ko{color:#E8A7A7}
+#apres.ko a{color:#E8A7A7;border-bottom-color:#E8A7A7}
+.recu{border:1px solid var(--or);padding:38px 34px;background:rgba(198,164,106,.05)}
+.recu h3{font-family:Cormorant,Georgia,serif;font-size:1.9rem;font-weight:500;margin:0 0 10px}
+.recu p{color:var(--gris);margin:0;max-width:44ch}
+.recu b{color:var(--or);font-weight:500;white-space:nowrap}
+.bouton.plein:hover{background:#D9BA85;border-color:#D9BA85}
+
+/* --- hero --- */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;
+  padding:140px var(--marge) 130px;text-align:center;overflow:hidden;isolation:isolate}
+.hero .fond{position:absolute;inset:0;z-index:0;pointer-events:none;background:var(--noir)}
+/* le logo se tient derrière le texte et remplit tout le fond */
+.hero .fond video{width:100%;height:100%;object-fit:cover;opacity:.85}
+/* le voile garde le texte lisible : plus sombre au centre, là où l'on lit */
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(54% 46% at 50% 50%, rgba(10,10,10,.80) 0%, rgba(10,10,10,.56) 62%, rgba(10,10,10,0) 100%),
+    radial-gradient(100% 78% at 50% 46%, rgba(10,10,10,.12) 0%, rgba(10,10,10,.58) 100%),
+    linear-gradient(180deg, rgba(10,10,10,.84) 0%, transparent 20%, transparent 70%, var(--noir) 100%)}
+.hero .dessus{position:relative;z-index:2;max-width:100%}
+.hero h1,.hero .dessus p{text-shadow:0 2px 26px rgba(10,10,10,.75)}
+.hero .sous{margin-top:0}
+.hero h1{font-size:clamp(1.62rem,5.3vw,4.6rem);margin-top:10px;overflow-wrap:break-word}
+.hero h1 em{font-style:italic;color:var(--or)}
+.hero p{margin:26px auto 0;max-width:46ch;color:var(--gris);font-size:clamp(1rem,1.5vw,1.16rem)}
+.hero .actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:44px}
+.defile{position:absolute;z-index:2;left:50%;bottom:26px;transform:translateX(-50%);
+  font:400 10.5px Inter;letter-spacing:.26em;text-transform:uppercase;color:var(--gris);
+  pointer-events:none;transition:opacity .35s}
+.defile span{display:block;width:1px;height:38px;margin:10px auto 0;background:linear-gradient(var(--or-sourd),transparent)}
+/* écran trop court pour la flèche : on l'efface plutôt que de la superposer */
+@media(max-height:760px){.defile{display:none}}
+
+/* --- sections --- */
+section{padding:clamp(80px,11vw,160px) var(--marge);border-top:1px solid var(--trait)}
+.titre{display:flex;align-items:baseline;gap:22px;margin-bottom:14px}
+.titre b{font:400 12px Inter;letter-spacing:.2em;color:var(--or-sourd);flex:none}
+.titre h2{font-size:clamp(1.9rem,4.2vw,3.4rem)}
+.intro{max-width:62ch;color:var(--gris);margin-bottom:clamp(44px,6vw,80px)}
+
+/* --- studio --- */
+.studio{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(36px,6vw,96px);align-items:start}
+.studio .enonce{font-family:Cormorant,serif;font-weight:300;font-size:clamp(1.5rem,2.9vw,2.3rem);line-height:1.45;color:var(--ivoire)}
+.studio .enonce em{font-style:italic;color:var(--or)}
+.valeurs{display:grid;gap:0;margin-top:8px}
+.valeurs div{padding:22px 0;border-top:1px solid var(--trait)}
+.valeurs div:last-child{border-bottom:1px solid var(--trait)}
+.valeurs h3{font-size:1.32rem;margin-bottom:5px}
+.valeurs p{font-size:15px;color:var(--gris);line-height:1.7}
+
+/* --- réalisations --- */
+.projets{display:grid;gap:clamp(48px,7vw,104px)}
+.projet{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,4.5vw,66px);align-items:center}
+.projet:nth-child(even) .visuel{order:2}
+.cadre{position:relative;background:#0C0C0B;border:1px solid var(--trait);overflow:hidden}
+.cadre img{width:100%;height:auto;filter:saturate(.96)}
+.cadre .duo{display:grid;grid-template-columns:1fr auto;align-items:end;gap:0}
+.cadre .duo img:last-child{border-left:1px solid var(--trait);width:168px}
+.etiquette{position:absolute;top:14px;left:14px;z-index:2;background:rgba(17,17,16,.88);border:1px solid var(--trait-fort);
+  color:var(--or);font:400 10px Inter;letter-spacing:.2em;text-transform:uppercase;padding:7px 13px}
+.projet .secteur{font:400 11.5px Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--or-sourd)}
+.projet h3{font-size:clamp(1.55rem,2.8vw,2.2rem);margin:12px 0 14px}
+.projet p{color:var(--gris);font-size:15.5px}
+.projet dl{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin-top:22px;font-size:14px}
+.projet dt{color:var(--or-sourd);letter-spacing:.06em}
+.projet dd{color:var(--ivoire)}
+.projet .lien{display:inline-flex;align-items:center;gap:11px;margin-top:26px;font:400 12px Inter;letter-spacing:.17em;text-transform:uppercase;color:var(--or);border-bottom:1px solid var(--trait-fort);padding-bottom:7px;transition:border-color .35s,gap .35s}
+.projet .lien:hover{border-bottom-color:var(--or);gap:17px}
+.note{margin-top:clamp(40px,5vw,64px);padding-top:26px;border-top:1px solid var(--trait);color:var(--gris);font-size:14.5px;max-width:74ch}
+
+/* --- services --- */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.service{padding:clamp(28px,3.4vw,42px) clamp(24px,2.8vw,40px);border-top:1px solid var(--trait);border-left:1px solid var(--trait)}
+.service:nth-child(-n+3){border-top:0}
+.service h3{font-size:1.5rem;margin-bottom:12px}
+.service p{font-size:15px;color:var(--gris)}
+.service ul{list-style:none;margin-top:18px;font-size:14.5px}
+.service li{padding:7px 0 7px 20px;position:relative;color:var(--ivoire)}
+.service li::before{content:"";position:absolute;left:0;top:17px;width:8px;height:1px;background:var(--or-sourd)}
+@media(max-width:1100px){.services{grid-template-columns:repeat(2,1fr)}.service:nth-child(3){border-top:1px solid var(--trait)}}
+@media(max-width:700px){.services{grid-template-columns:1fr}.service{border-left:0}.service:nth-child(2){border-top:1px solid var(--trait)}}
+
+/* --- méthode --- */
+.etapes{counter-reset:e;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--trait);border:1px solid var(--trait)}
+@media(max-width:1100px){.etapes{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.etapes{grid-template-columns:1fr}}
+.etape{counter-increment:e;background:var(--fond);padding:clamp(26px,3vw,38px)}
+.etape::before{content:"0" counter(e);display:block;font:300 2.6rem/1 Cormorant;color:var(--or-sourd);margin-bottom:16px}
+.etape h3{font-size:1.28rem;margin-bottom:8px}
+.etape p{font-size:14.5px;color:var(--gris);line-height:1.7}
+
+/* --- faq --- */
+.faq{max-width:78ch}
+details{border-bottom:1px solid var(--trait)}
+details:first-of-type{border-top:1px solid var(--trait)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px;align-items:center;
+  padding:24px 0;font-family:Cormorant,serif;font-size:1.34rem;font-weight:300;transition:color .3s}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:var(--or)}
+summary::after{content:"";flex:none;width:11px;height:11px;border-right:1px solid var(--or);border-bottom:1px solid var(--or);transform:rotate(45deg) translateY(-3px);transition:transform .35s}
+details[open] summary::after{transform:rotate(225deg) translateY(-3px)}
+details p{padding:0 0 26px;color:var(--gris);font-size:15.5px;max-width:68ch}
+
+/* --- contact --- */
+#contact{border-top:1px solid var(--trait-fort)}
+.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,96px);align-items:start}
+.coord{display:grid;gap:0;margin-top:30px}
+.coord a,.coord div{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-top:1px solid var(--trait);font-size:15.5px}
+.coord a:last-of-type,.coord div:last-child{border-bottom:1px solid var(--trait)}
+.coord span{color:var(--or-sourd);font:400 11.5px Inter;letter-spacing:.17em;text-transform:uppercase;padding-top:3px}
+.coord a:hover{color:var(--or)}
+form{display:grid;gap:22px}
+.champ{display:grid;gap:9px}
+label{font:400 11.5px Inter;letter-spacing:.17em;text-transform:uppercase;color:var(--or-sourd)}
+input,select,textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--trait-fort);
+  color:var(--ivoire);font:300 16px Inter;padding:11px 2px;transition:border-color .3s}
+select{appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%23C6A46A' stroke-width='1.6'/%3E%3C/svg%3E") right 2px center/17px no-repeat;padding-right:26px}
+select option{background:#1C1C1A;color:var(--ivoire)}
+textarea{resize:vertical;min-height:104px;line-height:1.7}
+input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--or)}
+input::placeholder,textarea::placeholder{color:#5F5D57}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.erreur{font-size:13.5px;color:#D98C7A;min-height:0}
+.erreur:empty{display:none}
+form .bouton{justify-content:center;margin-top:6px}
+.apres{font-size:14px;color:var(--gris)}
+
+/* --- pied --- */
+footer{padding:clamp(44px,5vw,70px) var(--marge) 54px;border-top:1px solid var(--trait);
+  display:flex;flex-wrap:wrap;gap:26px 44px;align-items:center;justify-content:space-between;font-size:14px;color:var(--gris)}
+footer img{height:34px;opacity:.85}
+.reseaux{display:flex;gap:14px;align-items:center}
+.reseaux a{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--trait-fort);
+  border-radius:50%;color:var(--gris);transition:color .25s,border-color .25s,background-color .25s}
+.reseaux svg{width:18px;height:18px;fill:currentColor}
+.reseaux a:hover{color:var(--noir);background:var(--or);border-color:var(--or)}
+.reseaux a:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+footer .liens{display:flex;gap:26px;flex-wrap:wrap}
+footer a:hover{color:var(--or)}
+.mentions{padding:0 var(--marge) 56px;font-size:12.5px;color:#5F5D57;max-width:92ch}
+
+/* --- apparition --- */
+.monte{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,1,.3,1),transform .9s cubic-bezier(.2,1,.3,1)}
+.monte.vu{opacity:1;transform:none}
+
+@media(max-width:980px){
+  nav{display:none}
+  .studio,.projet,.contact{grid-template-columns:minmax(0,1fr)}
+  .projet:nth-child(even) .visuel{order:0}
+  header .marque{opacity:1;transform:none}
+}
+@media(max-width:760px){
+  header{gap:12px;padding:12px var(--marge)}
+  header .bouton{padding:11px 16px;font-size:10.5px;letter-spacing:.12em}
+  header .marque img{height:30px}
+  .defile{display:none}
+}
+@media(max-width:560px){
+  .deux{grid-template-columns:1fr}
+  .cadre .duo{grid-template-columns:1fr}
+  .cadre .duo img:last-child{display:none}
+  .titre{flex-direction:column;gap:8px}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .monte{opacity:1;transform:none;transition:none}
+  *{transition-duration:.01ms !important}
+}
+
+/* --- réalisations : filtre par métier --- */
+.metiers{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.metiers button{font:400 12.5px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);background:transparent;
+  border:1px solid var(--trait);padding:12px 18px;cursor:pointer;transition:color .25s,border-color .25s,background-color .25s}
+.metiers button:hover{color:var(--ivoire);border-color:var(--trait-fort)}
+.metiers button[aria-selected="true"]{background:var(--or);border-color:var(--or);color:var(--noir)}
+.demos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,34px);min-height:360px}
+.carte-demo{display:block;text-decoration:none;color:inherit;animation:entree .55s cubic-bezier(.2,1,.3,1) both}
+.carte-demo:nth-child(2){animation-delay:.08s}.carte-demo:nth-child(3){animation-delay:.16s}
+@keyframes entree{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.carte-demo .vig{position:relative;overflow:hidden;background:#0C0C0B;border:1px solid var(--trait);aspect-ratio:900/541}
+.carte-demo .vig img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,1,.3,1)}
+.carte-demo:hover .vig img{transform:scale(1.035)}
+.carte-demo .etq{position:absolute;left:12px;bottom:12px;background:rgba(17,17,16,.88);border:1px solid var(--trait-fort);
+  font:400 11px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--or);padding:7px 11px}
+.carte-demo h3{font-size:1.45rem;margin:20px 0 8px}
+.carte-demo p{color:var(--gris);font-size:15px;line-height:1.55}
+.carte-demo .ouvrir{display:inline-flex;gap:10px;margin-top:16px;font:400 12px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--or);
+  border-bottom:1px solid var(--trait-fort);padding-bottom:6px;transition:gap .35s,border-color .35s}
+.carte-demo:hover .ouvrir{gap:16px;border-bottom-color:var(--or)}
+@media(max-width:900px){.demos{grid-template-columns:1fr;min-height:0}
+  .metiers{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--marge) * -1);padding:0 var(--marge) 6px;scrollbar-width:none}
+  .metiers button{white-space:nowrap;flex:none}.metiers::-webkit-scrollbar{display:none}}
+@media (prefers-reduced-motion:reduce){.carte-demo{animation:none}}
+</style>
+</head>
+<body>
+<a class="saut" href="#principal">Aller au contenu</a>
+
+<header id="entete">
+  <a class="marque" href="#haut" aria-label="Qasr Studio, retour en haut"><img src="assets/logo/logo-horizontal-or.svg" alt="Qasr Studio"></a>
+  <nav aria-label="Navigation principale">
+    <a href="#studio">Studio</a>
+    <a href="#realisations">Réalisations</a>
+    <a href="#services">Services</a>
+    <a href="#methode">Méthode</a>
+  </nav>
+  <a class="bouton" href="#contact">Contact</a>
+</header>
+
+<main id="principal">
+
+<section class="hero" id="haut" style="border-top:0">
+  <div class="fond" aria-hidden="true">
+    <video id="film" src="assets/fond-1080.mp4" poster="assets/fond-poster.jpg" autoplay muted playsinline preload="auto"></video>
+  </div>
+  <div class="dessus">
+    <div class="sous">
+      <h1>Un site à la hauteur<br>de <em>ce que vous faites</em>.</h1>
+      <p>Studio de design et de développement web à Casablanca. Nous concevons des sites sur mesure pour les commerces, les cabinets et les marques qui soignent leur métier.</p>
+      <div class="actions">
+        <a class="bouton plein" href="#realisations">Voir nos réalisations</a>
+        <a class="bouton" href="#contact">Démarrer un projet</a>
+      </div>
+    </div>
+  </div>
+  <div class="defile" aria-hidden="true">Défiler<span></span></div>
+</section>
+
+<section id="studio">
+  <div class="titre monte"><b>01</b><h2>Le studio</h2></div>
+  <div class="studio">
+    <div class="monte">
+      <p class="enonce">La plupart des commerces soignés ont une présence en ligne qui ne leur ressemble pas : une page sociale, un numéro, trois photos. Nous faisons l'inverse. <em>Le site doit tenir le même niveau que le lieu.</em></p>
+      <p style="margin-top:28px;color:var(--gris)">Qasr Studio est un studio de design et de développement basé à Casablanca. Nous travaillons sur un nombre volontairement limité de projets, chacun dessiné pour son activité : un cabinet n'a pas les mêmes besoins qu'un restaurant, et ne devrait pas hériter du même gabarit.</p>
+      <p style="margin-top:20px;color:var(--gris)">Chaque projet est conçu, écrit et développé ici. Pas de thème acheté, pas de page recyclée d'un client à l'autre.</p>
+    </div>
+    <div class="valeurs monte">
+      <div><h3>Sur mesure</h3><p>La structure, la typographie et les couleurs sont choisies pour votre activité, pas pour un catalogue.</p></div>
+      <div><h3>Lisible partout</h3><p>Pensé d'abord pour le téléphone, où vos clients vous trouvent réellement.</p></div>
+      <div><h3>Devis écrit</h3><p>Périmètre, étapes et prix fixés avant de commencer. Rien ne s'ajoute en cours de route sans votre accord.</p></div>
+      <div><h3>Un interlocuteur</h3><p>La personne qui dessine votre site est celle qui vous répond.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="realisations">
+  <div class="titre monte"><b>02</b><h2>Réalisations</h2></div>
+  <p class="intro monte">Vingt métiers, trois démonstrations chacun. Ce sont des sites fictifs, construits pour montrer ce que le studio sait faire : chaque démo s'ouvre, tourne en 3D, et s'adapte au téléphone.</p>
+
+    <div class="metiers monte" id="metiers" role="tablist" aria-label="Choisir un métier"></div>
+  <div class="demos" id="demos" aria-live="polite"></div>
+  <p class="note monte">Aucune de ces démonstrations n'est un client réel : noms, adresses, numéros et prix sont inventés. Un vrai projet part de votre activité, de vos photos et de vos mots, jamais d'un modèle.</p>
+
+</section>
+
+<section id="services">
+  <div class="titre monte"><b>03</b><h2>Services</h2></div>
+  <p class="intro monte">Ce que le studio réalise aujourd'hui. Le reste, nous le disons quand on nous le demande.</p>
+  <div class="services">
+    <div class="service monte">
+      <h3>Design de site</h3>
+      <p>La direction visuelle et la structure : ce qu'on voit en premier, ce qui vient ensuite, et où se trouve le bouton qui compte.</p>
+      <ul><li>Direction artistique</li><li>Maquettes ordinateur et mobile</li><li>Choix typographiques et palette</li><li>Textes rédigés avec vous</li></ul>
+    </div>
+    <div class="service monte">
+      <h3>Développement</h3>
+      <p>Le site fonctionnel, écrit à la main, rapide à charger et simple à héberger.</p>
+      <ul><li>Intégration sur mesure</li><li>Adapté mobile, tablette, ordinateur</li><li>Formulaire ou contact WhatsApp</li><li>Mise en ligne et vérifications</li></ul>
+    </div>
+    <div class="service monte">
+      <h3>Refonte</h3>
+      <p>Un site existant qui ne tient plus : trop lent, illisible sur téléphone, ou qui ne ressemble plus à l'activité.</p>
+      <ul><li>Analyse de l'existant</li><li>Nouvelle structure et nouveau design</li><li>Reprise des contenus utiles</li><li>Redirections pour ne rien perdre</li></ul>
+    </div>
+    <div class="service monte">
+      <h3>Identité et motion</h3>
+      <p>Logo, charte et habillage animé, quand la marque doit être posée avant le site.</p>
+      <ul><li>Logo et déclinaisons</li><li>Charte graphique</li><li>Gabarits réseaux sociaux</li><li>Animation de logo</li></ul>
+    </div>
+    <div class="service monte">
+      <h3>Référencement de base</h3>
+      <p>Les fondations techniques pour que le site soit lisible par Google. Nous ne garantissons aucune position : personne ne le peut.</p>
+      <ul><li>Titres et descriptions</li><li>Structure et URLs</li><li>Textes alternatifs des images</li><li>Performance et vitesse</li></ul>
+    </div>
+    <div class="service monte">
+      <h3>Suivi</h3>
+      <p>Après la mise en ligne, les modifications et les corrections, à la demande ou au forfait.</p>
+      <ul><li>Modifications de contenu</li><li>Corrections et ajustements</li><li>Ajout de pages ou de sections</li><li>Assistance par WhatsApp ou e-mail</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="methode">
+  <div class="titre monte"><b>04</b><h2>Méthode</h2></div>
+  <p class="intro monte">Six étapes. Vous savez à chaque moment où en est le projet et ce qu'on attend de vous.</p>
+  <div class="etapes">
+    <div class="etape monte"><h3>Découverte</h3><p>On parle de votre activité, de vos clients et de ce que le site doit provoquer.</p></div>
+    <div class="etape monte"><h3>Cadrage</h3><p>Les pages, les contenus et les fonctions sont fixés par écrit, avec le devis.</p></div>
+    <div class="etape monte"><h3>Design</h3><p>La direction visuelle, puis les maquettes des pages sur ordinateur et sur mobile.</p></div>
+    <div class="etape monte"><h3>Développement</h3><p>Le site est construit et vos contenus y sont intégrés.</p></div>
+    <div class="etape monte"><h3>Relecture</h3><p>Vous naviguez sur une version complète et nous faisons les ajustements prévus.</p></div>
+    <div class="etape monte"><h3>Mise en ligne</h3><p>Publication, vérifications finales, et vous repartez avec vos accès.</p></div>
+  </div>
+  <p class="note">Les délais dépendent du périmètre et de la rapidité avec laquelle vos contenus nous parviennent. Ils sont indiqués dans le devis, pas avant.</p>
+</section>
+
+<section id="questions">
+  <div class="titre monte"><b>05</b><h2>Questions</h2></div>
+  <div class="faq monte">
+    <details><summary>Combien coûte un site ?</summary><p>Cela dépend du nombre de pages et des fonctions. Nous établissons un devis écrit après un premier échange, avec le périmètre exact. Aucun travail ne commence avant que vous l'ayez validé.</p></details>
+    <details><summary>Le nom de domaine et l'hébergement sont-ils inclus ?</summary><p>Ils sont pris au nom de votre entreprise et payés par vous : le site et son adresse restent votre propriété. Nous vous guidons pour l'achat et nous nous occupons de la configuration technique.</p></details>
+    <details><summary>Le site fonctionnera-t-il sur téléphone ?</summary><p>Oui, et il est conçu en commençant par là. La plupart de vos visiteurs arriveront depuis un téléphone.</p></details>
+    <details><summary>Pourrai-je modifier le contenu moi-même ?</summary><p>Cela se décide au cadrage. Un site simple se modifie en nous écrivant. Si vous voulez la main sur les textes et les photos, nous prévoyons une interface d'administration, ce qui change le périmètre et le prix.</p></details>
+    <details><summary>Comment se passe le paiement ?</summary><p>Un acompte à la commande et le solde à la livraison, les montants étant fixés dans le devis.</p></details>
+    <details><summary>Proposez-vous un suivi après la mise en ligne ?</summary><p>Oui, à la demande ou au forfait mensuel. Sans suivi, le site continue de fonctionner : vous n'êtes pas lié.</p></details>
+    <details><summary>Que faut-il nous fournir pour commencer ?</summary><p>Votre logo si vous en avez un, vos photos, vos textes ou vos notes, vos horaires et vos coordonnées. Si certains éléments manquent, nous en parlons : la rédaction et les photos peuvent entrer dans le projet.</p></details>
+    <details><summary>Garantissez-vous la première place sur Google ?</summary><p>Non, et personne ne devrait le faire. Nous posons les fondations techniques correctement, ce qui est la part réellement maîtrisable.</p></details>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="titre monte"><b>06</b><h2>Démarrer un projet</h2></div>
+  <div class="contact">
+    <div class="monte">
+      <p style="color:var(--gris);max-width:44ch">Dites-nous en deux lignes ce que vous faites et ce qui vous manque. Nous répondons sous 24 heures ouvrées, avec des questions ou une proposition de rendez-vous.</p>
+      <div class="coord">
+        <a id="lien-wa" href="#" target="_blank" rel="noopener"><span>WhatsApp</span><b id="num-wa">06 34 44 72 06</b></a>
+        <a href="mailto:contact.qasrstudio@gmail.com"><span>E-mail</span><b>contact.qasrstudio@gmail.com</b></a>
+        <a id="lien-ig" href="https://www.instagram.com/qasrstudio/" target="_blank" rel="noopener"><span>Instagram</span><b>@qasrstudio</b></a>
+        <div><span>Ville</span><b>Casablanca, Maroc</b></div>
+      </div>
+    </div>
+
+    <form id="form" novalidate>
+      <div class="deux">
+        <div class="champ"><label for="nom">Votre nom</label><input id="nom" name="nom" autocomplete="name" placeholder="Prénom et nom"><span class="erreur" id="e-nom"></span></div>
+        <div class="champ"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78"><span class="erreur" id="e-tel"></span></div>
+      </div>
+      <div class="deux">
+        <div class="champ"><label for="email">E-mail <span class="opt">(facultatif)</span></label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="vous@exemple.ma"><span class="erreur" id="e-email"></span></div>
+        <div class="champ"><label for="activite">Votre activité</label><input id="activite" name="activite" placeholder="Café, cabinet, boutique…"><span class="erreur" id="e-activite"></span></div>
+      </div>
+      <div class="champ"><label for="besoin">Ce qu'il vous faut</label>
+          <select id="besoin" name="besoin">
+            <option>Un nouveau site</option><option>Refondre un site existant</option>
+            <option>Une page pour une offre</option><option>Une boutique en ligne</option>
+            <option>Identité ou logo</option><option>Je ne sais pas encore</option>
+          </select></div>
+      <div class="champ"><label for="projet">Votre projet</label><textarea id="projet" name="projet" placeholder="Ce que vous faites, ce que le site doit apporter, et ce qui vous gêne aujourd'hui."></textarea><span class="erreur" id="e-projet"></span></div>
+      <div class="piege" aria-hidden="true"><label for="societe">Société</label><input id="societe" name="societe" tabindex="-1" autocomplete="off"></div>
+      <button class="bouton plein" type="submit">Envoyer la demande</button>
+      <p class="apres" id="apres">Nous répondons sous 24 heures ouvrées. Vous préférez écrire vous-même&nbsp;? <a href="#" id="par-mail">Par e-mail</a>.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a href="#haut" aria-label="Qasr Studio"><img src="assets/logo/logo-horizontal-or.svg" alt="Qasr Studio"></a>
+  <div class="liens">
+    <a href="#realisations">Réalisations</a><a href="#services">Services</a>
+    <a href="#methode">Méthode</a><a href="#contact">Contact</a>
+  </div>
+  <div class="reseaux">
+    <a id="pied-wa" href="#contact" aria-label="Écrire au studio sur WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.67a8.2 8.2 0 0 1 5.83 2.41 8.17 8.17 0 0 1 2.42 5.83c0 4.54-3.7 8.24-8.25 8.24a8.23 8.23 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24Zm-3.2 4.3c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.59 4.12 3.63.58.25 1.03.4 1.38.51.58.19 1.1.16 1.52.1.46-.07 1.43-.59 1.63-1.15.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28-.24-.12-1.43-.7-1.65-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.37-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.41h-.46Z"/></svg></a>
+    <a id="pied-ig" href="https://www.instagram.com/qasrstudio/" target="_blank" rel="noopener" aria-label="Qasr Studio sur Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm0 1.8A4 4 0 0 0 3.8 7.8v8.4a4 4 0 0 0 4 4h8.4a4 4 0 0 0 4-4V7.8a4 4 0 0 0-4-4H7.8Zm9.35 1.3a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3ZM12 6.9a5.1 5.1 0 1 1 0 10.2 5.1 5.1 0 0 1 0-10.2Zm0 1.8a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6Z"/></svg></a>
+  </div>
+  <span>© 2026 Qasr Studio · Casablanca</span>
+</footer>
+<p class="mentions">Les projets présentés sur cette page sont des démonstrations et des travaux internes au studio ; aucun n'est un client réel, et le Cabinet Amandier est un établissement fictif. Ce site n'utilise ni cookie ni outil de mesure d'audience. Les informations que vous saisissez dans le formulaire sont transmises au studio, qui les conserve dans sa feuille de suivi pour traiter votre demande, et nulle part ailleurs. Écrivez à contact.qasrstudio@gmail.com pour les consulter, les corriger ou les faire supprimer.</p>
+
+<script>
+// ---- à remplir avant la mise en ligne ----
+// Numéro WhatsApp du studio, au format 2126XXXXXXXX.
+const WHATSAPP = "212634447206";
+const EMAIL = "contact.qasrstudio@gmail.com";
+// Adresse du point de réception (déploiement Apps Script, voir backend/LISEZ-MOI.md).
+// Tant qu'elle est vide, le formulaire retombe sur WhatsApp ou l'e-mail.
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbykEH6VAapUKh1ze39C1a9vArfVWwK2BXe7jclYuP4DemG5cA_4XmRtuTIw_I4uWsWx_g/exec";
+
+(() => {
+  const $ = id => document.getElementById(id);
+
+  // en-tête qui se pose au défilement
+  const entete = $("entete");
+  const poser = () => entete.classList.toggle("pose", scrollY > 40);
+  addEventListener("scroll", poser, { passive: true }); poser();
+
+  // apparition à l'entrée dans l'écran
+  const io = new IntersectionObserver((es, o) => {
+    for (const e of es) if (e.isIntersecting) { e.target.classList.add("vu"); o.unobserve(e.target); }
+  }, { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".monte").forEach((el, i) => {
+    el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el);
+  });
+
+  // le film joue une fois, quand il est visible
+  const film = $("film");
+  if (film) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) film.removeAttribute("src");
+    else new IntersectionObserver((es, o) => {
+      for (const e of es) if (e.isIntersecting) { film.play().catch(() => {}); o.unobserve(e.target); }
+    }, { threshold: .4 }).observe(film);
+  }
+
+  // coordonnées WhatsApp
+  const wa = t => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
+  const bonjour = "Bonjour Qasr Studio, je vous écris au sujet d'un site.";
+  $("lien-wa").href = wa(bonjour);
+  if (WHATSAPP) $("pied-wa").href = wa(bonjour);
+  if (WHATSAPP) $("num-wa").textContent = "+" + WHATSAPP.replace(/^212/, "212 ");
+
+  const form = $("form");
+  const texte = f => [
+    "Bonjour Qasr Studio,", "",
+    "Nom : " + f.nom.value.trim(),
+    "Téléphone : " + f.tel.value.trim(),
+    "E-mail : " + (f.email.value.trim() || "—"),
+    "Activité : " + f.activite.value.trim(),
+    "Besoin : " + f.besoin.value, "",
+    f.projet.value.trim()
+  ].join("\n");
+
+  const verifier = f => {
+    const tel = f.tel.value.replace(/[\s.\-()]/g, "");
+    const err = {
+      nom: f.nom.value.trim() ? "" : "Indiquez votre nom.",
+      tel: /^(\+212|00212|0)[5-7]\d{8}$/.test(tel) ? "" : "Numéro marocain à 10 chiffres, par exemple 06 12 34 56 78.",
+      email: !f.email.value.trim() || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())
+        ? "" : "Cette adresse e-mail ne semble pas valide.",
+      activite: f.activite.value.trim() ? "" : "Indiquez votre activité.",
+      projet: f.projet.value.trim().length >= 10 ? "" : "Décrivez votre projet en une phrase au moins."
+    };
+    for (const k in err) { $("e-" + k).textContent = err[k]; f[k].setAttribute("aria-invalid", !!err[k]); }
+    const premier = Object.keys(err).find(k => err[k]);
+    if (premier) { f[premier].focus(); return false; }
+    return true;
+  };
+
+  const bouton = form.querySelector("button[type=submit]");
+  const apres = $("apres");
+
+  const parMail = () => {
+    location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Demande de projet — " + form.activite.value.trim())}&body=${encodeURIComponent(texte(form))}`;
+  };
+  // ce que l'on fait quand le point de réception n'est pas joignable
+  const secours = () => WHATSAPP ? open(wa(texte(form)), "_blank", "noopener") : parMail();
+
+  const recu = ref => {
+    const b = document.createElement("div");
+    b.className = "recu"; b.setAttribute("role", "status"); b.tabIndex = -1;
+    b.innerHTML = "<h3>C'est reçu.</h3><p>Nous vous répondons sous 24 heures ouvrées" +
+      (ref ? ", en rappelant la référence <b>" + ref + "</b>" : "") +
+      ". Si c'est urgent, écrivez-nous directement sur WhatsApp.</p>";
+    form.replaceWith(b); b.focus();
+  };
+
+  const echec = () => {
+    bouton.disabled = false; bouton.textContent = "Envoyer la demande";
+    apres.classList.add("ko");
+    apres.innerHTML = "L'envoi n'a pas abouti. <a href=\"#\" id=\"secours\">Envoyez votre demande " +
+      (WHATSAPP ? "sur WhatsApp" : "par e-mail") + "</a>, ou écrivez à " +
+      "<a href=\"mailto:" + EMAIL + "\">" + EMAIL + "</a>.";
+    $("secours").addEventListener("click", ev => { ev.preventDefault(); secours(); });
+  };
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!verifier(form)) return;
+    if (!ENDPOINT) { secours(); return; }
+
+    bouton.disabled = true; bouton.textContent = "Envoi…";
+    apres.classList.remove("ko");
+    apres.textContent = "Un instant.";
+
+    try {
+      const r = await fetch(ENDPOINT, {
+        method: "POST",
+        // text/plain évite la requête préalable CORS ; Apps Script lit le corps brut
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          nom: form.nom.value.trim(),
+          tel: form.tel.value.trim(),
+          email: form.email.value.trim(),
+          activite: form.activite.value.trim(),
+          besoin: form.besoin.value,
+          projet: form.projet.value.trim(),
+          societe: form.societe.value,
+          page: location.href
+        })
+      });
+      const d = await r.json();
+      if (!d || !d.ok) throw new Error(d && d.erreur || "refus");
+      recu(d.ref);
+    } catch (err) {
+      echec();
+    }
+  });
+
+  $("par-mail").addEventListener("click", e => {
+    e.preventDefault();
+    if (!verifier(form)) return;
+    parMail();
+  });
+
+  // un écran étroit reçoit la version légère du film
+  if (innerWidth < 760 && film) film.src = "assets/fond-720.mp4";
+})();
+
+/* ---- réalisations : un métier = trois démonstrations ---- */
+const DEMOS = [{"id":"restaurant","label":"Restaurant","d":[{"v":1,"nom":"Dar Zitouna","titre":"La table de la maison, au cœur de la ville.","style":"Clair"},{"v":2,"nom":"Safran & Sel","titre":"Le dîner qu’on n’oublie pas.","style":"Sombre"},{"v":3,"nom":"Le Petit Tajine","titre":"Simple, généreux, et toujours chaud.","style":"Pastel"}]},{"id":"cafe","label":"Café","d":[{"v":1,"nom":"Grain & Lumière","titre":"Le café qui ralentit la journée.","style":"Clair"},{"v":2,"nom":"Kahwa Noir","titre":"Du café, rien que du café.","style":"Sombre"},{"v":3,"nom":"La Petite Tasse","titre":"Votre pause, comme chez vous.","style":"Pastel"}]},{"id":"patisserie","label":"Pâtisserie","d":[{"v":1,"nom":"Maison Rose","titre":"Des gâteaux qui font des souvenirs.","style":"Clair"},{"v":2,"nom":"Atelier Sucre","titre":"La pâtisserie, à l’échelle d’un atelier.","style":"Sombre"},{"v":3,"nom":"Macaron & Co","titre":"Petits formats, grandes envies.","style":"Pastel"}]},{"id":"coiffure","label":"Salon de coiffure","d":[{"v":1,"nom":"Atelier Lila","titre":"Votre style, sans artifice.","style":"Clair"},{"v":2,"nom":"Ciseaux d’Or","titre":"L’art de la coupe, à la main.","style":"Sombre"},{"v":3,"nom":"Studio Hayat","titre":"Un moment pour vous, vraiment.","style":"Pastel"}]},{"id":"voiture","label":"Location de voitures","d":[{"v":1,"nom":"Route Libre","titre":"La bonne voiture, au bon prix.","style":"Clair"},{"v":2,"nom":"Atlas Prestige","titre":"Arrivez comme il se doit.","style":"Sombre"},{"v":3,"nom":"Casa Drive","titre":"Réservez en deux minutes.","style":"Pastel"}]},{"id":"dentaire","label":"Cabinet dentaire","d":[{"v":1,"nom":"Cabinet Azur","titre":"Un sourire soigné, sans appréhension.","style":"Clair"},{"v":2,"nom":"Dentisterie Atlas","titre":"Des soins précis, des explications simples.","style":"Sombre"},{"v":3,"nom":"Clinique Menthe","titre":"La dentisterie qui rassure les enfants aussi.","style":"Pastel"}]},{"id":"sport","label":"Salle de sport","d":[{"v":1,"nom":"Élan Fitness","titre":"Bougez, à votre rythme.","style":"Clair"},{"v":2,"nom":"Iron Atlas","titre":"Construisez-vous.","style":"Sombre"},{"v":3,"nom":"Souffle Studio","titre":"Le sport comme une habitude agréable.","style":"Pastel"}]},{"id":"riad","label":"Riad et hôtel","d":[{"v":1,"nom":"Riad Yasmine","titre":"Une maison dans la médina.","style":"Clair"},{"v":2,"nom":"Dar Safran","titre":"Le calme, juste derrière la porte.","style":"Sombre"},{"v":3,"nom":"Hôtel Médina","titre":"Votre base pour découvrir la ville.","style":"Pastel"}]},{"id":"immobilier","label":"Agence immobilière","d":[{"v":1,"nom":"Clé du Quartier","titre":"On connaît la rue, pas seulement le bien.","style":"Clair"},{"v":2,"nom":"Atlas Immo","titre":"Acheter, vendre, louer, sans stress.","style":"Sombre"},{"v":3,"nom":"Maison & Horizon","titre":"Trouvez le lieu où vous voulez vivre.","style":"Pastel"}]},{"id":"fleuriste","label":"Fleuriste","d":[{"v":1,"nom":"Pétale","titre":"Dire les choses avec des fleurs.","style":"Clair"},{"v":2,"nom":"Atelier Bloom","titre":"Des compositions pensées pour vous.","style":"Sombre"},{"v":3,"nom":"Fleurs de Jasmin","titre":"Le jardin, livré chez vous.","style":"Pastel"}]},{"id":"btp","label":"Construction et architecture","d":[{"v":1,"nom":"Bâtir Atlas","titre":"Votre maison, construite comme prévu.","style":"Clair"},{"v":2,"nom":"Structure Nord","titre":"Des chantiers qui tiennent leurs délais.","style":"Sombre"},{"v":3,"nom":"Atelier Arche","titre":"L’architecture qui ressemble à ceux qui l’habitent.","style":"Pastel"}]},{"id":"mariage","label":"Salle de mariage","d":[{"v":1,"nom":"Qasr Al Farah","titre":"Le plus beau soir, sans souci.","style":"Clair"},{"v":2,"nom":"Lustre Palace","titre":"Une nuit sous les lumières.","style":"Sombre"},{"v":3,"nom":"Jardin des Noces","titre":"Se dire oui en plein air.","style":"Pastel"}]},{"id":"traiteur","label":"Traiteur","d":[{"v":1,"nom":"Dar Sinia","titre":"L’accueil marocain, servi chez vous.","style":"Clair"},{"v":2,"nom":"Maison Service","titre":"Des buffets qui font parler.","style":"Sombre"},{"v":3,"nom":"Saveurs en Fête","titre":"La table est prête, profitez.","style":"Pastel"}]},{"id":"ecole","label":"École et crèche","d":[{"v":1,"nom":"École Les Cèdres","titre":"Grandir avec confiance.","style":"Clair"},{"v":2,"nom":"Petits Génies","titre":"Apprendre en jouant.","style":"Sombre"},{"v":3,"nom":"Cap Langues","titre":"Parler sans hésiter.","style":"Pastel"}]},{"id":"voyage","label":"Agence de voyage","d":[{"v":1,"nom":"Horizon Voyages","titre":"Le monde, sans prise de tête.","style":"Clair"},{"v":2,"nom":"Sahara Trails","titre":"Le désert comme on le rêve.","style":"Sombre"},{"v":3,"nom":"Envol Travel","titre":"Partez léger, on prépare tout.","style":"Pastel"}]},{"id":"spa","label":"Spa et institut de beauté","d":[{"v":1,"nom":"Spa Nour","titre":"Une heure rien qu’à vous.","style":"Clair"},{"v":2,"nom":"Institut Lotus","titre":"La beauté sans précipitation.","style":"Sombre"},{"v":3,"nom":"Ambre et Argan","titre":"Les rituels du Maroc.","style":"Pastel"}]},{"id":"autoecole","label":"Auto-école","d":[{"v":1,"nom":"Auto-École Al Amal","titre":"Votre permis, pas à pas.","style":"Clair"},{"v":2,"nom":"Volant Plus","titre":"Prenez la route en confiance.","style":"Sombre"},{"v":3,"nom":"Code & Route","titre":"Réussir sans stresser.","style":"Pastel"}]},{"id":"menuiserie","label":"Menuiserie et aluminium","d":[{"v":1,"nom":"Alu Vision","titre":"La lumière entre, le bruit reste dehors.","style":"Clair"},{"v":2,"nom":"Atelier Bois Noble","titre":"Des portes qui durent.","style":"Sombre"},{"v":3,"nom":"Cèdre & Forme","titre":"Des meubles à votre mesure.","style":"Pastel"}]},{"id":"avocat","label":"Cabinet juridique et comptable","d":[{"v":1,"nom":"Cabinet Mizane","titre":"Un conseil clair avant d’agir.","style":"Clair"},{"v":2,"nom":"Étude Rahmani","titre":"Défendre vos intérêts avec méthode.","style":"Sombre"},{"v":3,"nom":"Comptoir Fiduciaire","titre":"Vos comptes en ordre, l’esprit libre.","style":"Pastel"}]},{"id":"photo","label":"Photographe et vidéaste","d":[{"v":1,"nom":"Studio Lumen","titre":"Des images qui vous ressemblent.","style":"Clair"},{"v":2,"nom":"Bobine Films","titre":"Votre histoire en mouvement.","style":"Sombre"},{"v":3,"nom":"Instant Clair","titre":"Le souvenir, tel quel.","style":"Pastel"}]}];
+(() => {
+  const barre = document.getElementById("metiers"), zone = document.getElementById("demos");
+  if (!barre || !zone) return;
+  const afficher = id => {
+    const m = DEMOS.find(x => x.id === id) || DEMOS[0];
+    barre.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.id === m.id));
+    zone.innerHTML = m.d.map(d => `<a class="carte-demo" href="demos/${m.id}/${d.v}/" target="_blank" rel="noopener">
+      <div class="vig"><img src="assets/demos/${m.id}-${d.v}.jpg" alt="Démonstration ${d.nom}, ${m.label.toLowerCase()}, version ${d.style.toLowerCase()}" loading="lazy" width="900" height="541"><span class="etq">Version ${d.style.toLowerCase()}</span></div>
+      <h3>${d.nom}</h3><p>${d.titre}</p><span class="ouvrir">Ouvrir la démonstration →</span></a>`).join("");
+  };
+  barre.innerHTML = DEMOS.map(m => `<button type="button" role="tab" data-id="${m.id}" aria-selected="false">${m.label}</button>`).join("");
+  barre.addEventListener("click", e => { const b = e.target.closest("button"); if (b) afficher(b.dataset.id); });
+  afficher(DEMOS[0].id);
+})();
+</script>
+</body>
+</html>
