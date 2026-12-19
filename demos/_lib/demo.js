@@ -1,17 +1,20 @@
-import * as THREE from './three.module.js';
-import { RoomEnvironment } from './RoomEnvironment.js';
-import { SCENES } from './scenes.js';
-import { ALT } from './scenes-alt.js';
-import './voiture3d.js';
 import { SECTEURS, theme } from './data.js';
 import './data2.js';
-import { NEW } from './scenes-new.js';
+import { LANG, UI, traduire, selecteur } from './i18n.js';
+import { estPhoto, couleurs, hero, animer } from './photo.js';
 
 const { s: sid, v: vi } = window.DEMO;
-const S = SECTEURS.find(x => x.id === sid);
+const S = await traduire(SECTEURS.find(x => x.id === sid));
+const u = UI[LANG];
+const photo = estPhoto(sid, vi);
+document.documentElement.lang = LANG;
+document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
 const V = S.v[vi - 1];
 const T = theme(S.hues[vi - 1], vi);
-const ville = S.infos[1][1].split(',').pop().trim();
+if (photo) Object.assign(T, couleurs(S.hues[vi - 1], vi));
+if (photo) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '../../_lib/photo.css'; await new Promise(r => { l.onload = l.onerror = r; document.head.appendChild(l); }); }
+else { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '../../_lib/photo.css'; document.head.appendChild(l); }
+const ville = S.infos[1][1].split(/[,،]/).pop().trim();
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 /* ---- thème ---- */
@@ -22,22 +25,22 @@ root.setProperty('--body', `"${T.fonts[1]}", system-ui, sans-serif`);
 if (vi === 3) { root.setProperty('--display', `"${T.fonts[0]}", system-ui, sans-serif`); }
 root.setProperty('--r', vi === 1 ? '6px' : vi === 2 ? '0px' : '999px');
 root.setProperty('--rc', vi === 1 ? '16px' : vi === 2 ? '0px' : '32px');
-document.body.classList.add('l' + T.layout);
-if (S.neuf) document.body.classList.add('neuf');
+document.body.classList.add(photo ? 'p' + vi : 'l' + T.layout);
+if (S.neuf && !photo) document.body.classList.add('neuf');
 document.title = `${V.nom} — ${S.label} · démonstration Qasr Studio`;
 document.querySelector('meta[name=theme-color]')?.setAttribute('content', T.bg);
 
 /* ---- structure ---- */
 const lead = V.about.split('. ')[0].replace(/\.$/, '') + '.';
 document.body.innerHTML = `
-<div class="demo"><span>Site de démonstration · établissement fictif · conçu par Qasr Studio</span><a href="../../../index.html#realisations">Voir d'autres démos</a></div>
+<div class="demo"><span>${u.bandeau}</span><a href="../../../index.html#realisations">${u.autres}</a></div>
 <header class="bar">
   <a class="brand" href="#haut">${esc(V.nom)}</a>
-  <nav><a href="#carte">${esc(S.carte)}</a><a href="#propos">À propos</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#carte">${esc(S.carte)}</a><a href="#propos">${u.propos}</a><a href="#contact">${u.contact}</a></nav>
   <a class="btn plein" href="#contact">${esc(S.cta)}</a>
 </header>
 <main id="haut">
-  <div class="hero">
+  ${photo ? hero({ S, V, v: vi, lead, ville, esc }) : `<div class="hero">
     <div class="hero-txt">
       <h1>${esc(V.titre)}</h1>
       <p class="lead">${esc(lead)}</p>
@@ -46,10 +49,10 @@ document.body.innerHTML = `
     </div>
     <div class="hero-3d">
       <div class="decor" aria-hidden="true"><b>${esc(S.label.split(' ')[0].toUpperCase())}</b><i></i><i></i><i></i></div>
-      <canvas id="c" aria-label="Objet 3D : ${esc(S.label)}" role="img"></canvas>
+      <canvas id="c" aria-label="3D : ${esc(S.label)}" role="img"></canvas>
       ${S.points.map(p => `<span class="puce">${esc(p[0])}</span>`).join('')}
     </div>
-  </div>
+  </div>`}
 
   <section class="points"><div class="in">
     ${S.points.map(p => `<div class="pt monte"><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></div>`).join('')}
@@ -68,35 +71,43 @@ document.body.innerHTML = `
   </div></section>
 
   <section class="contact" id="contact"><div class="in">
-    <div class="th monte"><h2>${esc(S.cta)}</h2><p>Dites-nous ce qu'il vous faut, nous vous répondons dans la journée.</p></div>
+    <div class="th monte"><h2>${esc(S.cta)}</h2><p>${u.dire}</p></div>
     <form id="f" novalidate class="monte">
       <div class="rang">
-        <div><label for="nom">Votre nom</label><input id="nom" autocomplete="name" placeholder="Prénom et nom"><div class="err" id="e-nom"></div></div>
-        <div><label for="tel">Téléphone</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78"><div class="err" id="e-tel"></div></div>
+        <div><label for="nom">${u.nom}</label><input id="nom" autocomplete="name" placeholder="${u.nomPh}"><div class="err" id="e-nom"></div></div>
+        <div><label for="tel">${u.tel}</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78"><div class="err" id="e-tel"></div></div>
       </div>
       <div class="rang">
         <div><label for="q">${esc(S.champ[0])}</label><input id="q" placeholder="${esc(S.champ[1])}"></div>
         <div><label for="ch">${esc(S.choix[0])}</label><select id="ch">${S.choix[1].map(o => `<option>${esc(o)}</option>`).join('')}</select></div>
       </div>
-      <div><label for="msg">Un mot de plus (facultatif)</label><textarea id="msg"></textarea></div>
+      <div><label for="msg">${u.mot}</label><textarea id="msg"></textarea></div>
       <button class="btn plein" type="submit">${esc(S.cta)}</button>
     </form>
   </div></section>
 </main>
-<footer><div class="in"><span>© ${esc(V.nom)} — établissement fictif présenté en démonstration.</span>${S.credits?`<span class="credits">${esc(S.credits)}</span>`:''}<span>Site conçu par <a href="../../../index.html">Qasr Studio</a></span></div></footer>`;
+<footer><div class="in"><span>© ${esc(V.nom)} — ${u.fictif}</span>${photo ? `<span class="credits">${u.photos}</span>` : ''}${S.credits?`<span class="credits">${esc(S.credits)}</span>`:''}<span>${u.concu} <a href="../../../index.html">Qasr Studio</a></span></div></footer>`;
+
+document.querySelector('.bar nav').after(selecteur());
+/* accès au menu digital ou à la carte de visite */
+{ const menu = ['restaurant', 'cafe', 'patisserie', 'traiteur'].includes(sid);
+  const l = document.createElement('a'); l.className = 'lien-outil'; l.href = menu ? '../menu/' : '../carte/';
+  l.textContent = menu ? u.menu : u.carteV;
+  l.style.cssText = 'position:fixed;z-index:80;bottom:14px;inset-inline-end:14px;padding:12px 18px;border-radius:999px;background:var(--acc);color:var(--onAcc);font:700 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.3)';
+  document.body.appendChild(l); }
 
 /* ---- formulaire (démonstration : rien n'est envoyé) ---- */
 const f = document.getElementById('f');
 f.addEventListener('submit', e => {
   e.preventDefault();
   const nom = f.nom.value.trim(), tel = f.tel.value.replace(/[\s.\-()]/g, '');
-  const bad = { nom: nom ? '' : 'Indiquez votre nom.', tel: /^(\+212|00212|0)[5-7]\d{8}$/.test(tel) ? '' : 'Numéro marocain à 10 chiffres.' };
+  const bad = { nom: nom ? '' : u.errNom, tel: /^(\+212|00212|0)[5-7]\d{8}$/.test(tel) ? '' : u.errTel };
   for (const k in bad) document.getElementById('e-' + k).textContent = bad[k];
   if (bad.nom || bad.tel) return;
   const m = document.createElement('div'); m.className = 'merci'; m.setAttribute('role', 'status'); m.tabIndex = -1;
-  m.innerHTML = `<h3>Merci ${esc(nom.split(' ')[0])}.</h3>
-    <p>Voici ce que verrait ${esc(V.nom)} : ${esc(S.choix[0].toLowerCase())} « ${esc(f.ch.value)} », ${esc(S.champ[0].toLowerCase())} « ${esc(f.q.value || 'non précisé')} », à rappeler au ${esc(f.tel.value)}.</p>
-    <p>C'est une démonstration : aucune donnée n'a été envoyée ni enregistrée. Sur un vrai site, cette demande arrive par e-mail et WhatsApp, et s'ajoute à un tableau de suivi.</p>`;
+  m.innerHTML = `<h3>${u.merci} ${esc(nom.split(' ')[0])}.</h3>
+    <p>${u.voici} ${esc(V.nom)} : ${esc(S.choix[0].toLowerCase())} « ${esc(f.ch.value)} », ${esc(S.champ[0].toLowerCase())} « ${esc(f.q.value || u.nonPrecise)} », ${u.rappeler} ${esc(f.tel.value)}.</p>
+    <p>${u.demo}</p>`;
   f.replaceWith(m); m.focus();
 });
 
@@ -105,11 +116,15 @@ const io = new IntersectionObserver((es, o) => es.forEach(e => { if (e.isInterse
 document.querySelectorAll('.monte').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 70 + 'ms'; io.observe(el); });
 
 /* ---- 3D ---- */
+async function lancer3D() {
+const neuf = !!S.neuf;
+const [THREE, { RoomEnvironment }, fabrique] = await Promise.all([import('./three.module.js'), import('./RoomEnvironment.js'),
+  neuf ? import('./scenes-new.js').then(m => m.NEW) : Promise.all([import('./scenes.js'), import('./scenes-alt.js'), sid === 'voiture' ? import('./voiture3d.js') : null]).then(([a, b]) => ({ [S.scene]: { [vi]: (b.ALT[S.scene] && b.ALT[S.scene][vi]) || a.SCENES[S.scene] } }))]);
 const canvas = document.getElementById('c');
 let R;
 try { R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { R = null; }
 if (R) {
-  R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  R.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1.5 : 2));
   R.toneMapping = THREE.ACESFilmicToneMapping;
   R.toneMappingExposure = vi === 2 ? .95 : 1.05;
   const scene = new THREE.Scene();
@@ -120,7 +135,7 @@ if (R) {
   const bord = new THREE.DirectionalLight(new THREE.Color(T.acc2), 1.6); bord.position.set(-6, 2, -4); scene.add(bord);
   scene.add(new THREE.HemisphereLight(0xffffff, new THREE.Color(T.bg2), .5));
 
-  const obj = (NEW[S.scene] ? NEW[S.scene][vi] : ALT[S.scene] && ALT[S.scene][vi] ? ALT[S.scene][vi] : SCENES[S.scene])(vi, Object.assign({}, T.scene, S.fixe || {}));
+  const obj = fabrique[S.scene][vi](vi, Object.assign({}, T.scene, S.fixe || {}));
   obj.anime(0);
   const boite = new THREE.Box3().setFromObject(obj.group), taille = boite.getSize(new THREE.Vector3()), centre = boite.getCenter(new THREE.Vector3());
   const hMax = T.layout === 2 ? 3.7 : 5.4, lMax = T.layout === 2 ? 6.2 : 6.6;
@@ -132,9 +147,10 @@ if (R) {
 
   /* boutons et glisser-déposer pour les objets interactifs (voitures) */
   if (obj.actions) {
+    obj.actions.forEach(a => { if (a.id === 'portes') { a.label = u.ouvrir; a.alt = u.fermer; } else { a.label = u.interieur; a.alt = u.exterieur; } });
     const bar = document.createElement('div'); bar.className = 'vbar';
     obj.actions.forEach(a => { const b = document.createElement('button'); b.type = 'button'; b.textContent = a.label;
-      b.addEventListener('click', () => { const r = a.run(); if (r === 'galerie') return galerie(obj.galerie); b.textContent = r ? (a.alt || a.label) : a.label; b.setAttribute('aria-pressed', !!r); if (a.id === 'int') { const o2 = bar.querySelector('[data-id=portes]'); if (o2) o2.textContent = r ? 'Fermer les portes' : 'Ouvrir les portes'; } if (a.id === 'portes') { const o3 = bar.querySelector('[data-id=int]'); if (o3 && !r) { o3.textContent = 'Voir l\u2019intérieur'; } } });
+      b.addEventListener('click', () => { const r = a.run(); if (r === 'galerie') return galerie(obj.galerie); b.textContent = r ? (a.alt || a.label) : a.label; b.setAttribute('aria-pressed', !!r); if (a.id === 'int') { const o2 = bar.querySelector('[data-id=portes]'); if (o2) o2.textContent = r ? u.fermer : u.ouvrir; } if (a.id === 'portes') { const o3 = bar.querySelector('[data-id=int]'); if (o3 && !r) { o3.textContent = u.interieur; } } });
       b.dataset.id = a.id; bar.appendChild(b); });
     canvas.parentElement.appendChild(bar);
     let dr = null; canvas.style.touchAction = 'pan-y'; canvas.style.cursor = 'grab';
@@ -187,3 +203,6 @@ if (R) {
   document.querySelector('.hero-3d').style.display = 'none';
   window.__pret = true;
 }
+}
+if (photo) { animer(); window.__pret = true; }
+else lancer3D();

@@ -206,3 +206,5 @@ footer .in{flex-wrap:wrap}
   .l1 .liste,.l2 .liste,.l3 .liste,.rang{grid-template-columns:minmax(0,1fr)}
   .hero h1,.th h2,.merci h3{overflow-wrap:break-word}
 }
+
+.art .px{unicode-bidi:plaintext}

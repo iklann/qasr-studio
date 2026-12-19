@@ -18,6 +18,10 @@ function voiture(fichier, o = {}) {
     const tourne = new THREE.Group(); const car = new THREE.Group(); tourne.add(car); g.add(disque, anneau, tourne);
     const etat = { ouvert: 0, cible: 0, vue: 0, vcible: 0, lacher: 0, yaw: 0, portes: [], toit: [] };
     const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
+    /* indicateur pendant le téléchargement du modèle */
+    const chargement = document.createElement('div'); chargement.setAttribute('role', 'status'); chargement.textContent = '3D…';
+    chargement.style.cssText = 'position:absolute;inset-inline:0;top:46%;z-index:4;text-align:center;font:700 15px system-ui;pointer-events:none;opacity:.8';
+    document.querySelector('.hero-3d')?.appendChild(chargement);
     loader.load(new URL('../../assets/voitures/modeles/' + fichier, import.meta.url).href, gltf => {
       const m = gltf.scene;
       const hors = []; m.traverse(n => { if (/^(Plane|ground|floor|shadow)([._]?\d*)$/i.test(n.name)) hors.push(n); }); hors.forEach(n => n.parent && n.parent.remove(n));
@@ -73,8 +77,8 @@ function voiture(fichier, o = {}) {
       });
       while (iso.children.length) car.add(iso.children[0]);
       m.traverse(n => { if (/roof|sunroof|headliner/i.test(n.name) && !/glass/i.test(n.name) || /sunroof/i.test(n.name)) etat.toit.push(n); });
-      etat.pret = true; etat.nPortes = etat.portes.length;
-    });
+      etat.pret = true; chargement.remove(); etat.nPortes = etat.portes.length;
+    }, e => { if (e.total) chargement.textContent = '3D ' + Math.round(e.loaded / e.total * 100) + ' %'; }, () => { chargement.textContent = '3D —'; });
     const api = {
       group: g, etat,
       actions: o.galerie ? [{ id: 'int', label: 'Voir l\u2019intérieur', run() { return 'galerie'; } }] : [
